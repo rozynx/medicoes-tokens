@@ -1,0 +1,23 @@
+# Senhas e chaves -- NUNCA
+.env
+.env.*
+*.key
+*.pem
+credenciais.json
+
+# Coisas que o computador refaz sozinho
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+dist/
+build/
+
+# Lixo do Windows
+Thumbs.db
+desktop.ini
+
+# Medicoes (dados locais, nao versionar)
+medicoes/
+*.json
