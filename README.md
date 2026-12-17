@@ -71,6 +71,8 @@ setx MEDICOES_PASTAS_PROJETOS "projetos"
 
 Sessão aberta fora dessa pasta vai para `medicoes\_outros\`.
 
+**Atenção a nomes terminados em hífen e uma letra** (`app1-b`, `plano-b`): o script os junta ao projeto sem o sufixo (`app1`, `plano`). É de propósito, para quem usa uma segunda cópia do mesmo repositório (*git worktree*) ao lado da primeira. Um projeto que só se chame assim por acaso aparece junto com o outro.
+
 ## 1.5 Criar a variável que aponta para o medidor
 
 Ela encurta os comandos e permite que hooks e skills chamem a medição:
@@ -91,14 +93,16 @@ Deve aparecer a pasta `medicoes`, com uma pasta por projeto e um par `daily-*.js
 
 ## 1.7 (Opcional) Status line da cota semanal
 
-No arquivo `%USERPROFILE%\.claude\settings.json`, acrescente (dentro das chaves principais, com `\\` dobrado no caminho):
+No arquivo `%USERPROFILE%\.claude\settings.json`, acrescente (dentro das chaves principais):
 
 ```json
 "statusLine": {
   "type": "command",
-  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File C:\\projetos\\medicoes-tokens\\scripts\\cota-statusline.ps1"
+  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File C:/projetos/medicoes-tokens/scripts/cota-statusline.ps1"
 }
 ```
+
+**Use `/` no caminho, não `\`.** Com o Git Bash instalado (o comum para quem usa Claude Code no Windows), o Claude Code roda o comando por ele, e o Bash come as barras invertidas: o caminho quebra e a status line some sem aviso. O PowerShell aceita `/` normalmente.
 
 A cota (`semana` e `5h`) só aparece para assinantes Pro/Max. O custo da sessão aparece sempre.
 
@@ -143,8 +147,10 @@ Requer a status line do passo 1.7, que vai juntando os registros.
 Para medir a cada sessão sem lembrar, chame a medição de um hook do Claude Code (ex.: `SessionEnd`) ou de uma skill sua:
 
 ```
-powershell -NoProfile -ExecutionPolicy Bypass -File %MEDICOES_TOKENS%
+powershell -NoProfile -ExecutionPolicy Bypass -File C:/projetos/medicoes-tokens/scripts/medir-tokens.ps1
 ```
+
+Caminho escrito por extenso e com `/`, pelo mesmo motivo do passo 1.7: o hook pode rodar pelo Git Bash, que não entende `%VARIAVEL%` e come as `\`.
 
 O script sempre sai com código 0, mesmo quando falha, para nunca travar quem o chamou. Quando falha, avisa numa linha.
 
@@ -213,17 +219,19 @@ Token não é moeda, é unidade de medida. Pense no kWh: ele é igual em toda ca
 
 ## 5.2 Preços por modelo
 
-Fonte oficial: **[Preços da Anthropic](https://platform.claude.com/docs/en/about-claude/pricing)**. Preço em dólar por **1 milhão de tokens**. "—" = não conferido.
+Fonte oficial: **[Preços da Anthropic](https://platform.claude.com/docs/en/about-claude/pricing)**. Preço em dólar por **1 milhão de tokens**.
 
-**Conferido em 03/11/2026:**
+**Conferido em 17/12/2026:**
 
-| Modelo | Ler texto novo | Reler (cache) | Escrever |
-|---|---|---|---|
-| Haiku 5.5 | US$ 0,10 | — | US$ 0,50 |
-| Sonnet 5.5 | US$ 2 | US$ 0,10 | US$ 10 |
-| **Opus 5.5** | **US$ 4** | **US$ 0,20** | **US$ 20** |
-| Opus 5 | US$ 5 | — | US$ 25 |
-| Fable 5.2 | US$ 8 | US$ 0,20 | US$ 40 |
+| Modelo | Ler texto novo | Gravar cache (5 min) | Gravar cache (1 h) | Reler (cache) | Escrever |
+|---|---|---|---|---|---|
+| Haiku 5.5 ¹ | US$ 0,10 | US$ 0,125 | US$ 0,20 | US$ 0,01 | US$ 0,50 |
+| Sonnet 5.5 | US$ 2 | US$ 2,50 | US$ 4 | US$ 0,10 | US$ 10 |
+| **Opus 5.5** | **US$ 4** | **US$ 5** | **US$ 8** | **US$ 0,20** | **US$ 20** |
+| Opus 5 | US$ 5 | US$ 6,25 | US$ 10 | US$ 0,50 | US$ 25 |
+| Fable 5.2 | US$ 8 | US$ 10 | US$ 16 | US$ 0,20 | US$ 40 |
+
+¹ Haiku 5.5: preços para pedidos de até 100 mil tokens. Acima disso, cada item custa 5 vezes mais.
 
 ## 5.3 O que é "relido" (o `r` do resumo)
 
@@ -239,7 +247,7 @@ O Claude não guarda memória entre uma rodada e outra. **Toda vez que ele age, 
 | Escrita do Claude | 26 mil | ~US$ 0,52 |
 | Gravar o cache | 124 mil | ~US$ 0,98 |
 
-A parte mais cara foi **gravar o cache**. Pela conta, gravar sai por uns US$ 8 por milhão, o dobro de ler texto novo. Esse valor foi calculado a partir da sessão, não tirado da tabela oficial.
+A parte mais cara foi **gravar o cache**. No Opus 5.5, gravar custa US$ 8 por milhão, o dobro de ler texto novo: é o preço oficial da gravação de cache de 1 hora (ver 5.2), que é o que o ccusage usa na conta.
 
 ## 5.4 Tempo de sessão e cache
 
