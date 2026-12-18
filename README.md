@@ -16,6 +16,9 @@ Os dados ficam só no seu PC, na pasta `medicoes\`, que o `.gitignore` mantém f
 ```
 medicoes-tokens\
   README.md
+  .claude\
+    settings.json           liga o guarda de comando destrutivo (ver 1.8)
+    hooks\guarda-bash.js    o guarda
   scripts\
     medir-tokens.ps1        mede
     resumo-tokens.ps1       mostra o resumo por sessão e por projeto
@@ -105,6 +108,14 @@ No arquivo `%USERPROFILE%\.claude\settings.json`, acrescente (dentro das chaves 
 **Use `/` no caminho, não `\`.** Com o Git Bash instalado (o comum para quem usa Claude Code no Windows), o Claude Code roda o comando por ele, e o Bash come as barras invertidas: o caminho quebra e a status line some sem aviso. O PowerShell aceita `/` normalmente.
 
 A cota (`semana` e `5h`) só aparece para assinantes Pro/Max. O custo da sessão aparece sempre.
+
+## 1.8 O guarda de comando destrutivo (já vem ligado)
+
+A pasta `.claude\` traz um *hook* (gancho) do Claude Code que roda antes de cada comando que o Claude executa, nas ferramentas `Bash`, `PowerShell` e `Monitor`. Ele recusa o que apaga trabalho sem volta: `rm -rf`, `Remove-Item -Recurse -Force`, `git push --force`, push que apaga ramo remoto, `git reset --hard` e `git clean -f`. O Claude recebe o motivo e pede a sua autorização.
+
+- **Ele limita o Claude, não você.** No seu próprio terminal, tudo continua funcionando.
+- **Precisa do `node` no PATH.** Sem ele o hook falha e o comando passa sem aviso. Para conferir, rode `node --version`.
+- **Vale só para sessões abertas nesta pasta.** Para levar o guarda a outro projeto, copie a pasta `.claude\` para lá.
 
 ---
 

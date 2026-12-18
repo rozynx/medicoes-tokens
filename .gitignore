@@ -21,3 +21,6 @@ desktop.ini
 # Medicoes (dados locais, nao versionar)
 medicoes/
 *.json
+
+# ...menos a configuracao do Claude Code deste repositorio (o guarda de comando destrutivo)
+!.claude/settings.json
