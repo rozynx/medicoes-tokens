@@ -96,6 +96,8 @@ Deve aparecer a pasta `medicoes`, com uma pasta por projeto e um par `daily-*.js
 
 ## 1.7 (Opcional) Status line da cota semanal
 
+> **Só no Claude Code do terminal (o comando `claude`).** A status line não roda no painel de chat da extensão do VS Code. Quem usa só o painel não precisa dela para ver a cota: o painel **Account and usage** já mostra. Sem a status line, porém, não há registros para o passo 2.4.
+
 No arquivo `%USERPROFILE%\.claude\settings.json`, acrescente (dentro das chaves principais):
 
 ```json
@@ -153,9 +155,11 @@ powershell -NoProfile -ExecutionPolicy Bypass -File C:\projetos\medicoes-tokens\
 
 Requer a status line do passo 1.7, que vai juntando os registros.
 
+Atenção: a status line só roda no Claude Code do terminal, não no painel de chat da extensão do VS Code (ver 1.7).
+
 ## 2.5 Medir sozinho, por hook
 
-Para medir a cada sessão sem lembrar, chame a medição de um hook do Claude Code (ex.: `SessionEnd`) ou de uma skill sua:
+Para medir a cada sessão sem lembrar, chame a medição de um hook do Claude Code (ex.: `SessionEnd`, **não testado**) ou de uma skill sua:
 
 ```
 powershell -NoProfile -ExecutionPolicy Bypass -File C:/projetos/medicoes-tokens/scripts/medir-tokens.ps1
@@ -197,9 +201,13 @@ O script sempre sai com código 0, mesmo quando falha, para nunca travar quem o 
 
 No começo de `scripts\medir-tokens.ps1` há um teste opcional: preencha `$projeto` (nome da pasta em `medicoes\`), `$modelo`, `$desde`, `$meta` e `$referencia`. Quando o projeto juntar `$meta` sessões daquele modelo desde a data, a medição avisa com a média: **"Medicao de tokens: ... Hora de analisar."** Com `$projeto` vazio, não há aviso.
 
+Atingida a `$meta`, o aviso aparece **em toda medição** dali em diante, não uma vez só. Para parar, esvazie `$projeto` ou mude `$desde`.
+
 ---
 
 # 4. Como ler o US$ por 1% da cota
+
+Atenção: os registros vêm da status line, que só roda no Claude Code do terminal, não no painel de chat da extensão do VS Code (ver 1.7).
 
     PC              semana (zera)       % visto     % ativo  US$ ativo  US$ por 1%  linhas
 
