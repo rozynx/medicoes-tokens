@@ -156,19 +156,21 @@ No começo de `scripts\medir-tokens.ps1` há um aviso opcional para quem está t
 - **O tamanho da sua mensagem quase não pesa.** O que pesa é o número de rodadas e o tamanho da conversa.
 - **Uma tarefa por sessão** é o que mais economiza, e de quebra faz cada linha do resumo valer uma tarefa.
 
-Preços por 1 milhão de tokens, [página oficial](https://platform.claude.com/docs/en/about-claude/pricing), conferidos em 17/12/2026:
+Preços por 1 milhão de tokens, [página oficial](https://platform.claude.com/docs/en/about-claude/pricing), conferidos em 22/12/2026:
 
 | Modelo | Entrada | Gravar cache 5 min | Gravar cache 1 h | Reler cache | Saída |
 |---|---|---|---|---|---|
 | Haiku 5.5 ¹ | 0,10 | 0,125 | 0,20 | 0,01 | 0,50 |
-| Sonnet 5.5 | 2 | 2,50 | 4 | 0,10 | 10 |
-| **Opus 5.5** | **4** | **5** | **8** | **0,20** | **20** |
+| Sonnet 5.6 e 5.5 | 2 | 2,50 | 4 | 0,10 | 10 |
+| **Opus 5.6 e 5.5** | **4** | **5** | **8** | **0,20** | **20** |
 | Opus 5 | 5 | 6,25 | 10 | 0,50 | 25 |
 | Fable 5.2 | 8 | 10 | 16 | 0,20 | 40 |
 
 ¹ Até 100 mil tokens por pedido; acima disso, 5 vezes mais.
 
-O ccusage cobra toda gravação de cache pelo preço de 1 hora.
+O ccusage usa o preço certo para cada tipo de gravação de cache (5 min ou 1 h).
+
+> **Modelo recém-lançado com US$ 0,00?** O ccusage busca na internet o preço dos modelos que ainda não conhece. Sem conexão na hora da medição, a sessão sai com custo zero (testado com o Opus 5.6 no ccusage 20.1.4). Meça de novo com internet: o valor é corrigido, desde que o Claude Code ainda não tenha apagado a sessão (~30 dias).
 
 ---
 
